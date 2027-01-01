@@ -3,13 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamad Ezz | Personal Hub</title>
-    
+    <title>Mohamad Ezz | Social Media &amp; AI Content Specialist</title>
+    <meta name="description" content="Mohamad Ezz — Social Media &amp; AI Content Specialist at Yenesey. Official links across Instagram, TikTok, LinkedIn, X, WhatsApp, Discord, and Email.">
+
+    <!-- Open Graph / Social Sharing Preview -->
+    <meta property="og:title" content="Mohamad Ezz | Personal Hub">
+    <meta property="og:description" content="Social Media &amp; AI Content Specialist at Yenesey — Official links &amp; direct contact.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="my-photo.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Mohamad Ezz | Personal Hub">
+    <meta name="twitter:description" content="Social Media &amp; AI Content Specialist at Yenesey — Official links &amp; direct contact.">
+    <meta name="twitter:image" content="my-photo.jpg">
+
     <link rel="icon" type="image/jpeg" href="my-photo.jpg">
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             /* درجات المود الفاتح الافتراضية (Light Mode) */
@@ -18,12 +28,16 @@
             --text-sub: #606770;
             --card-bg: #ffffff;
             --btn-bg: #e4e6eb;
+            --avatar-border: #ffffff;
             --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05);
             --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
-            
+            --modal-backdrop: rgba(15, 23, 42, 0.55);
+
             /* ألوان براندات السوشيال */
-            --insta: #e1306c; --face: #1877f2; --tik: #00f2fe; --tele: #0088cc;
+            --insta: #e1306c; --tik: #00f2fe;
+            --linked: #0a66c2; --x-color: #000000;
             --what: #25d366; --disc: #5865f2; --mail: #ea4335;
+            --vcard: #0ea5e9;
         }
 
         /* درجات المود الغامق (Dark Mode) */
@@ -33,8 +47,11 @@
             --text-sub: #94a3b8;
             --card-bg: #1e293b;
             --btn-bg: #334155;
+            --avatar-border: #334155;
             --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
             --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.4);
+            --x-color: #f8fafc;
+            --modal-backdrop: rgba(0, 0, 0, 0.72);
         }
 
         * {
@@ -75,6 +92,13 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 4px;
+            gap: 8px;
+        }
+
+        .controls-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .control-btn {
@@ -88,12 +112,18 @@
             font-weight: 600;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             font-family: 'Cairo', 'Poppins', sans-serif;
         }
         .control-btn:hover {
             transform: scale(1.03);
             opacity: 0.9;
+        }
+        .control-btn:focus-visible,
+        .link-card:focus-visible {
+            outline: 2px solid var(--linked);
+            outline-offset: 2px;
         }
 
         /* --- كارت البروفايل العلوي --- */
@@ -114,8 +144,9 @@
             height: 80px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #fff;
+            border: 3px solid var(--avatar-border);
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
         }
 
         .profile-info h1 {
@@ -126,11 +157,13 @@
         .profile-info p {
             font-size: 13px;
             color: var(--text-sub);
-            font-weight: 300;
+            font-weight: 400;
+            line-height: 1.5;
         }
 
         /* --- ستايل الكروت العادية --- */
         .link-card {
+            width: 100%;
             background: var(--card-bg);
             border-radius: 16px;
             padding: 20px;
@@ -144,6 +177,8 @@
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             cursor: pointer;
             border: 1px solid transparent;
+            font-family: inherit;
+            text-align: start;
         }
 
         .link-card:hover {
@@ -151,14 +186,15 @@
             box-shadow: var(--shadow-hover);
         }
 
-        body[dir="rtl"] .link-card {
-            align-items: flex-start;
-        }
-
         .card-icon {
             font-size: 24px;
             margin-bottom: 12px;
-            transition: transform 0.3s;
+            transition: transform 0.3s, color 0.3s;
+        }
+        svg.card-icon {
+            width: 24px;
+            height: 24px;
+            display: block;
         }
         .link-card:hover .card-icon {
             transform: scale(1.1);
@@ -188,14 +224,108 @@
 
         /* --- ألوان مخصصة لكل كارت عند الهوفر --- */
         .instagram:hover { border-color: var(--insta); } .instagram:hover i { color: var(--insta); }
-        .facebook:hover { border-color: var(--face); } .facebook:hover i { color: var(--face); }
         .tiktok:hover { border-color: var(--tik); } .tiktok:hover i { color: var(--tik); }
-        .telegram:hover { border-color: var(--tele); } .telegram:hover i { color: var(--tele); }
+        .linkedin:hover { border-color: var(--linked); } .linkedin:hover i { color: var(--linked); }
+        .x-platform:hover { border-color: var(--x-color); } .x-platform:hover svg { color: var(--x-color); }
         .whatsapp:hover { border-color: var(--what); } .whatsapp:hover i { color: var(--what); }
         .discord:hover { border-color: var(--disc); } .discord:hover i { color: var(--disc); }
         .email:hover { border-color: var(--mail); } .email:hover i { color: var(--mail); }
+        .vcard:hover { border-color: var(--vcard); } .vcard:hover i { color: var(--vcard); }
 
         .copy-info { font-size: 10px; color: var(--text-sub); margin-top: 2px; }
+
+        /* --- نافذة الـ QR Code --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--modal-backdrop);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open {
+            display: flex;
+            animation: mainFadeIn 0.25s ease-out;
+        }
+        .modal-card {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            inset-inline-end: 12px;
+            background: var(--btn-bg);
+            border: none;
+            color: var(--text-main);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .modal-close:hover {
+            opacity: 0.85;
+        }
+        .modal-card h3 {
+            font-size: 16px;
+            margin-bottom: 14px;
+        }
+        .qr-frame {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 14px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 12px;
+            min-width: 200px;
+            min-height: 200px;
+        }
+        .qr-frame img {
+            width: 180px;
+            height: 180px;
+            display: block;
+        }
+        .qr-note {
+            font-size: 11px;
+            color: var(--text-sub);
+            word-break: break-all;
+        }
+
+        /* --- إشعار Toast --- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--text-main);
+            color: var(--card-bg);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: var(--shadow-hover);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 1100;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 
         /* الفوتر */
         .footer {
@@ -211,23 +341,31 @@
 <body>
 
     <div class="main-wrapper">
-        
+
         <div class="controls-row">
-            <button class="control-btn" id="langBtn" onclick="toggleLang()">عربي</button>
-            <button class="control-btn" onclick="toggleTheme()">
-                <i class="fas fa-moon" id="themeIcon"></i>
-            </button>
+            <button type="button" class="control-btn" id="langBtn" onclick="toggleLang()">عربي</button>
+            <div class="controls-actions">
+                <button type="button" class="control-btn" onclick="sharePage()" aria-label="Share page" title="Share">
+                    <i class="fas fa-share-nodes"></i>
+                </button>
+                <button type="button" class="control-btn" onclick="openQrModal()" aria-label="Show QR Code" title="QR Code">
+                    <i class="fas fa-qrcode"></i>
+                </button>
+                <button type="button" class="control-btn" onclick="toggleTheme()" aria-label="Toggle theme" title="Theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
         </div>
 
         <div class="profile-card">
             <img src="my-photo.jpg" alt="Mohamad Ezz" class="avatar-img">
             <div class="profile-info">
                 <h1 id="profName" data-en="Mohamad Ezz" data-ar="محمد عز">Mohamad Ezz</h1>
-                <p id="profSub" data-en="Personal Hub & Official Links" data-ar="المنصة الشخصية والروابط الرسمية">Personal Hub & Official Links</p>
+                <p id="profSub" data-en="Social Media & AI Content Specialist at Yenesey" data-ar="أخصائي سوشيال ميديا ومحتوى ذكاء اصطناعي في Yenesey">Social Media &amp; AI Content Specialist at Yenesey</p>
             </div>
         </div>
 
-        <a href="https://www.instagram.com/mo7amadazz/" target="_blank" class="link-card instagram">
+        <a href="https://www.instagram.com/mo7amadazz/" target="_blank" rel="noopener noreferrer" class="link-card instagram">
             <i class="fab fa-instagram card-icon"></i>
             <div class="card-content">
                 <h2>Instagram</h2>
@@ -235,15 +373,7 @@
             </div>
         </a>
 
-        <a href="https://www.facebook.com/mo7amadazz" target="_blank" class="link-card facebook">
-            <i class="fab fa-facebook-f card-icon"></i>
-            <div class="card-content">
-                <h2>Facebook</h2>
-                <p>mo7amadazz</p>
-            </div>
-        </a>
-
-        <a href="https://www.tiktok.com/@mo7amad_ezz" target="_blank" class="link-card tiktok">
+        <a href="https://www.tiktok.com/@mo7amad_ezz" target="_blank" rel="noopener noreferrer" class="link-card tiktok">
             <i class="fab fa-tiktok card-icon"></i>
             <div class="card-content">
                 <h2>TikTok</h2>
@@ -251,32 +381,41 @@
             </div>
         </a>
 
-        <a href="https://t.me/Mo7amadazz" target="_blank" class="link-card telegram">
-            <i class="fab fa-telegram-plane card-icon"></i>
+        <a href="https://www.linkedin.com/in/mohamad-ezz/" target="_blank" rel="noopener noreferrer" class="link-card linkedin">
+            <i class="fab fa-linkedin-in card-icon"></i>
             <div class="card-content">
-                <h2>Telegram</h2>
-                <p>Mo7amadazz</p>
+                <h2>LinkedIn</h2>
+                <p>mohamad-ezz</p>
             </div>
         </a>
 
-        <a href="https://wa.me/201500762819" target="_blank" class="link-btn kick link-card large-card whatsapp">
+        <a href="https://x.com/Mo7amad_Ezz" target="_blank" rel="noopener noreferrer" class="link-card x-platform">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <div class="card-content">
+                <h2>X</h2>
+                <p>@Mo7amad_Ezz</p>
+            </div>
+        </a>
+
+        <a href="https://wa.me/201500762819" target="_blank" rel="noopener noreferrer" class="link-card large-card whatsapp">
             <i class="fab fa-whatsapp card-icon"></i>
             <div class="card-content">
                 <h2 data-en="WhatsApp Direct Chat" data-ar="محادثة واتساب مباشرة">WhatsApp Direct Chat</h2>
-                <p data-en="Quick communication via WhatsApp" data-ar="تواصل سريع وعبر واتساب">تواصل سريع وعبر واتساب</p>
+                <p data-en="Quick communication via WhatsApp" data-ar="تواصل سريع عبر واتساب">Quick communication via WhatsApp</p>
             </div>
         </a>
 
-
-        <div onclick="copyDiscordUser()" class="link-card large-card discord" id="copyCard">
-            <i class="fas fa-copy card-icon" style="opacity: 0.5;"></i>
+        <button type="button" onclick="copyDiscordUser()" class="link-card large-card discord" id="copyCard">
+            <i class="fab fa-discord card-icon"></i>
             <div class="card-content">
                 <h2 data-en="My Personal Discord ID" data-ar="حسابي الشخصي على ديسكورد">My Personal Discord ID</h2>
                 <p><span data-en="User: " data-ar="المستخدم: ">User: </span>mo7amadezz <span class="copy-info" id="copyTxt" data-en="(Click to copy)" data-ar="(اضغط للنسخ)">(Click to copy)</span></p>
             </div>
-        </div>
+        </button>
 
-        <a href="mailto:mohamadazz987@gmail.com" target="_blank" class="link-card large-card email">
+        <a href="mailto:mohamadazz987@gmail.com" target="_blank" rel="noopener noreferrer" class="link-card large-card email">
             <i class="far fa-envelope card-icon"></i>
             <div class="card-content">
                 <h2 data-en="Email Me Directly" data-ar="راسلني مباشرة عبر البريد">Email Me Directly</h2>
@@ -284,61 +423,235 @@
             </div>
         </a>
 
+        <button type="button" onclick="downloadVCard()" class="link-card large-card vcard">
+            <i class="fas fa-address-card card-icon"></i>
+            <div class="card-content">
+                <h2 data-en="Save Contact (vCard)" data-ar="حفظ جهة الاتصال (vCard)">Save Contact (vCard)</h2>
+                <p data-en="Add my number, email & links to your phone" data-ar="أضف رقمي وبريدي وروابطي مباشرة لهاتفك">Add my number, email &amp; links to your phone</p>
+            </div>
+        </button>
+
         <div class="footer">
-            <p id="footerTxt" data-en="© 2026 Mohamad Ezz. Built Digitally." data-ar="© 2026 محمد عز. صُنع رقمياً.">© 2026 Mohamad Ezz. Built Digitally.</p>
+            <p id="footerTxt" data-en="© 2027 Mohamad Ezz. Built Digitally." data-ar="© 2027 محمد عز. صُنع رقمياً.">© 2027 Mohamad Ezz. Built Digitally.</p>
         </div>
     </div>
 
+    <!-- نافذة الـ QR Code -->
+    <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" onclick="handleModalBackdrop(event)">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeQrModal()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="qrTitle" data-en="Scan to open this page" data-ar="امسح الكود لفتح الصفحة">Scan to open this page</h3>
+            <div class="qr-frame">
+                <img id="qrImg" alt="QR Code">
+            </div>
+            <p class="qr-note" id="qrUrlText"></p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-        function toggleLang() {
+        let toastTimer = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function applyLang(lang) {
             const html = document.documentElement;
             const body = document.body;
             const langBtn = document.getElementById('langBtn');
-            const currentLang = html.lang === 'en' ? 'ar' : 'en';
-            
-            html.lang = currentLang;
-            
-            if (currentLang === 'ar') {
+
+            html.lang = lang;
+
+            if (lang === 'ar') {
                 body.setAttribute('dir', 'rtl');
                 langBtn.innerText = 'EN';
             } else {
                 body.removeAttribute('dir');
-                html.lang = 'en';
                 langBtn.innerText = 'عربي';
             }
 
             document.querySelectorAll('[data-en]').forEach(el => {
-                el.innerText = el.getAttribute('data-' + currentLang);
+                el.innerText = el.getAttribute('data-' + lang);
             });
         }
 
-        function toggleTheme() {
+        function toggleLang() {
+            const nextLang = document.documentElement.lang === 'en' ? 'ar' : 'en';
+            applyLang(nextLang);
+            localStorage.setItem('lang', nextLang);
+        }
+
+        function applyTheme(theme) {
             const body = document.body;
             const icon = document.getElementById('themeIcon');
-            body.classList.toggle('dark-theme');
-            
-            if(body.classList.contains('dark-theme')) {
+
+            if (theme === 'dark') {
+                body.classList.add('dark-theme');
                 icon.classList.remove('fa-moon');
                 icon.classList.add('fa-sun');
             } else {
+                body.classList.remove('dark-theme');
                 icon.classList.remove('fa-sun');
                 icon.classList.add('fa-moon');
             }
         }
 
-        function copyDiscordUser() {
-            navigator.clipboard.writeText('mo7amadezz');
+        function toggleTheme() {
+            const nextTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+            applyTheme(nextTheme);
+            localStorage.setItem('theme', nextTheme);
+        }
+
+        function fallbackCopy(text) {
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.style.position = 'fixed';
+            input.style.opacity = '0';
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+        }
+
+        async function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                } catch (e) {
+                    fallbackCopy(text);
+                    return true;
+                }
+            }
+            fallbackCopy(text);
+            return true;
+        }
+
+        async function copyDiscordUser() {
+            await copyText('mo7amadezz');
             const p = document.getElementById('copyTxt');
             const isAr = document.documentElement.lang === 'ar';
-            
-            p.innerText = isAr ? "(✅ تم النسخ!)" : "(✅ Copied!)"; 
+
+            p.innerText = isAr ? "(✅ تم النسخ!)" : "(✅ Copied!)";
             p.style.color = "#25d366";
-            
+            showToast(isAr ? "تم نسخ يوزر ديسكورد!" : "Discord ID copied!");
+
             setTimeout(() => {
-                p.innerText = isAr ? "(اضغط للنسخ)" : "(Click to copy)"; 
-                p.style.color = "#606770";
+                p.innerText = isAr ? "(اضغط للنسخ)" : "(Click to copy)";
+                p.style.color = "";
             }, 2000);
         }
+
+        async function sharePage() {
+            const isAr = document.documentElement.lang === 'ar';
+            const url = window.location.href;
+            const shareData = {
+                title: isAr ? 'محمد عز | المنصة الشخصية' : 'Mohamad Ezz | Personal Hub',
+                text: isAr ? 'أخصائي سوشيال ميديا ومحتوى ذكاء اصطناعي في Yenesey' : 'Social Media & AI Content Specialist at Yenesey',
+                url
+            };
+
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            await copyText(url);
+            showToast(isAr ? "تم نسخ رابط الصفحة!" : "Page link copied!");
+        }
+
+        function openQrModal() {
+            const modal = document.getElementById('qrModal');
+            const qrImg = document.getElementById('qrImg');
+            const qrUrlText = document.getElementById('qrUrlText');
+            const currentUrl = window.location.href;
+
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=${encodeURIComponent(currentUrl)}`;
+            qrUrlText.innerText = currentUrl;
+            modal.classList.add('open');
+        }
+
+        function closeQrModal() {
+            document.getElementById('qrModal').classList.remove('open');
+        }
+
+        function handleModalBackdrop(event) {
+            if (event.target.id === 'qrModal') closeQrModal();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeQrModal();
+        });
+
+        function downloadVCard() {
+            const isAr = document.documentElement.lang === 'ar';
+            const vcardLines = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'N:Ezz;Mohamad;;;',
+                'FN:Mohamad Ezz',
+                'ORG:Yenesey',
+                'TITLE:Social Media & AI Content Specialist',
+                'TEL;TYPE=CELL:+201500762819',
+                'EMAIL:mohamadazz987@gmail.com',
+                'URL;TYPE=LinkedIn:https://www.linkedin.com/in/mohamad-ezz/',
+                'URL;TYPE=Instagram:https://www.instagram.com/mo7amadazz/',
+                'URL;TYPE=TikTok:https://www.tiktok.com/@mo7amad_ezz',
+                'URL;TYPE=X:https://x.com/Mo7amad_Ezz',
+                'NOTE:Discord: mo7amadezz',
+                'END:VCARD'
+            ].join('\r\n');
+
+            const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Mohamad-Ezz.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(isAr ? "تم تنزيل جهة الاتصال!" : "Contact card downloaded!");
+        }
+
+        (function init() {
+            const year = new Date().getFullYear();
+            const footer = document.getElementById('footerTxt');
+            footer.setAttribute('data-en', `© ${year} Mohamad Ezz. Built Digitally.`);
+            footer.setAttribute('data-ar', `© ${year} محمد عز. صُنع رقمياً.`);
+
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else {
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                applyTheme(prefersDark ? 'dark' : 'light');
+            }
+
+            if (window.matchMedia) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                    if (!localStorage.getItem('theme')) {
+                        applyTheme(e.matches ? 'dark' : 'light');
+                    }
+                });
+            }
+
+            const savedLang = localStorage.getItem('lang') || 'en';
+            applyLang(savedLang);
+        })();
     </script>
 </body>
 </html>
